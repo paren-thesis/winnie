@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Winnie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FFF7F0;
+      --ink: #1F1B2D;
+      --soft-pink: #FFB3C6;
+      --coral: #FF6B6B;
+      --gold: #F9D342;
+      --teal: #3FC7B8;
+      --purple: #7C5CFC;
+      --melon: #FFA07A;
+      --cream: #FFF9EF;
+      --panel: #FFFFFF;
+      --line: #F0E3D6;
+      --shadow: 0 20px 40px rgba(30, 20, 40, 0.08);
+      --berry: #B74368;
+      --radius: 24px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding: 0 1rem;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Baloo 2', cursive;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- top bar (soft, minimal) ----- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.2rem 0.6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 2px solid rgba(255, 180, 180, 0.2);
+    }
+
+    .top-bar .brand {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar .brand span {
+      background: var(--gold);
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .top-bar .date-badge {
+      background: var(--panel);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      color: var(--purple);
+      border: 1px solid var(--line);
+    }
+
+    /* ----- hero ----- */
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto 1rem;
+      padding: 2.5rem 2rem 3.5rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.95), transparent 28%),
+        radial-gradient(ellipse at 12% 100%, #FFE1E9, transparent 48%),
+        linear-gradient(120deg, #FFF8F0 8%, #F1F8FF 55%, #FFF0E8 100%);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(115, 77, 111, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: 7%;
+      top: 4%;
+      border: 1px solid rgba(183, 67, 104, 0.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.18), 0 0 0 48px rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "❄";
+      position: absolute;
+      font-size: 12rem;
+      right: 5%;
+      bottom: -4rem;
+      color: rgba(124, 92, 252, 0.12);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: linear-gradient(110deg, var(--berry), var(--purple));
+      color: white;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      box-shadow: 0 8px 20px rgba(183, 67, 104, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(120deg, var(--berry), var(--coral), #D89A20, var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      filter: drop-shadow(0 8px 14px rgba(183, 67, 104, 0.12));
+    }
+
+    .hero h1 .sub-line {
+      font-size: 0.5em;
+      display: block;
+      color: var(--purple);
+      margin-top: 0.2rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 500px;
+      color: #3D3555;
+      margin-top: 0.8rem;
+      font-weight: 400;
+    }
+
+    .hero .action-row {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2.2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--ink);
+      color: white;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 8px 20px rgba(124, 92, 252, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(124, 92, 252, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: white;
+    }
+
+    /* floating decorations */
+    .float-shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      background: var(--gold);
+      top: -40px;
+      right: 0;
+      border-radius: 60% 40% 50% 50% / 40% 50% 60% 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .shape-2 {
+      width: 140px;
+      height: 140px;
+      background: var(--melon);
+      bottom: 20px;
+      right: 40px;
+      border-radius: 30% 70% 50% 50% / 50% 40% 60% 50%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    .shape-3 {
+      width: 80px;
+      height: 80px;
+      background: var(--teal);
+      top: 30%;
+      right: 20%;
+      border-radius: 50% 50% 30% 70% / 50% 40% 60% 50%;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(6deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* ----- timeline (3 years, her journey) ----- */
+    .timeline-section {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 2rem 1.5rem;
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .timeline-section .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #A89BAB;
+    }
+
+    .timeline-section h2 {
+      font-size: 2.2rem;
+      margin-top: 0.2rem;
+      color: var(--ink);
+    }
+
+    .timeline-grid {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tl-card {
+      flex: 1 1 180px;
+      background: var(--cream);
+      padding: 1.8rem 1.2rem 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid var(--line);
+      transition: 0.2s;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .tl-card .year {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--coral), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-card p {
+      font-size: 0.9rem;
+      color: #5B4E6B;
+      line-height: 1.4;
+    }
+
+    .tl-card:nth-child(2) .year {
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .tl-card:nth-child(3) .year {
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* ----- poem (only her) ----- */
+    .poem-wrap {
+      max-width: 780px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .poem-card {
+      background: var(--panel);
+      padding: 3rem 2.8rem;
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(115, 77, 111, 0.12);
+      border: 1px solid rgba(183, 67, 104, 0.14);
+      position: relative;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(234, 247, 255, 0.8), transparent 38%),
+        linear-gradient(145deg, #FFFFFF, #FFF9F5);
+    }
+
+    .poem-card .badge {
+      position: absolute;
+      top: -14px;
+      left: 2rem;
+      background: linear-gradient(110deg, #FFE08A, #FFC4D2);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .poem-card h2 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, var(--berry), var(--coral), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.1rem;
+    }
+
+    .poem-card .poem-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #A89BAB;
+      margin-bottom: 1.8rem;
+    }
+
+    .poem-card .verse p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #2D283A;
+      margin-bottom: 1.2rem;
+    }
+
+    .poem-card .verse p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ----- image switcher (click to toggle) ----- */
+    .image-section {
+      max-width: 680px;
+      margin: 2rem auto 2.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .image-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: 0.25s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .image-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 24px 48px rgba(30, 20, 40, 0.12);
+    }
+
+    .image-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: opacity 0.3s ease;
+      background: #f7ede8;
+    }
+
+    .image-card .image-label {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.5rem;
+      background: rgba(31, 27, 45, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      color: white;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255,255,255,0.15);
+      pointer-events: none;
+    }
+
+    .image-card .click-hint {
+      position: absolute;
+      top: 1.2rem;
+      left: 1.5rem;
+      background: rgba(249, 211, 66, 0.9);
+      backdrop-filter: blur(4px);
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.3);
+      pointer-events: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ----- closing (all about her) ----- */
+    .closing-section {
+      max-width: 780px;
+      margin: 2rem auto 4rem;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    .closing-section h2 {
+      font-size: 2.6rem;
+      color: var(--ink);
+    }
+
+    .closing-section .signature {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2rem;
+      color: var(--berry);
+      margin-top: 0.8rem;
+      display: inline-block;
+      background: linear-gradient(110deg, #FFE6EC, #EAF7FF);
+      padding: 0.2rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 10px 28px rgba(115, 77, 111, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: #B5A8B5;
+      border-top: 1px solid var(--line);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* confetti pieces */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.95;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .hero {
+        padding: 1.5rem 1rem 2.5rem;
+      }
+      .poem-card {
+        padding: 2rem 1.2rem;
+      }
+      .timeline-grid {
+        flex-direction: column;
+      }
+      .tl-card {
+        flex: 1 1 auto;
+      }
+      .top-bar .brand {
+        font-size: 1.1rem;
+      }
+      .top-bar .date-badge {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.8rem;
+      }
+      .shape-1, .shape-2, .shape-3 {
+        display: none;
+      }
+      .image-card img {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- top bar -->
+  <div class="top-bar">
+    <div class="brand">
+      ✦ Winnie <span>★</span>
+    </div>
+    <div class="date-badge">December · winter magic</div>
+  </div>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+    <div class="shape-3"></div>
+
+    <div class="hero-content">
+      <span class="hero-tag">★ born in december</span>
+      <h1>
+        Happy Birthday,<br>
+        <span class="highlight">Winnie</span>
+        <span class="sub-line">you make even winter glow</span>
+      </h1>
+      <p>
+        Today is all about you — your warmth, your light, and the beautiful
+        way you make every season brighter. May your next trip around the sun
+        be full of wonder.
+      </p>
+      <div class="action-row">
+        <button class="btn" id="celebrateBtn">✨ Make a little magic</button>
+        <a href="#poem" style="text-decoration: none;"><button class="btn btn-outline"> Next </button></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- timeline: three years of her life -->
+  <section class="timeline-section">
+    <div class="eyebrow">✦ every season, a little more magic</div>
+    <h2>Winnie, in seasons</h2>
+    <div class="timeline-grid">
+      <div class="tl-card">
+        <div class="year">💫</div>
+        <h3>first light</h3>
+        <p>You arrived like the first winter star — bright, kind, and full of promise.</p>
+      </div>
+      <div class="tl-card">
+        <div class="year">🌱</div>
+        <h3>deep roots</h3>
+        <p>Kindness, laughter, and the quiet strength you carry everywhere.</p>
+      </div>
+      <div class="tl-card">
+        <div class="year">🪷</div>
+        <h3>full bloom</h3>
+        <p>Radiant, unstoppable, and still the most thoughtful soul we know.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- image switcher: click to toggle between image1 and image2 -->
+  <section class="image-section">
+    <div class="image-card" id="imageCard">
+      <img id="mainImage" src="image1.jpg" alt="Winnie" loading="lazy">
+      <span class="click-hint">✦ tap to flip</span>
+      <span class="image-label" id="imageLabel">photo 1/2</span>
+    </div>
+  </section>
+
+  <!-- poem – entirely for her -->
+  <div class="poem-wrap" id="poem">
+    <div class="poem-card">
+      <span class="badge">✧ a birthday poem for Winnie</span>
+      <h2>December</h2>
+      <div class="poem-sub">a little winter wonder, written just for you</div>
+      <div class="verse">
+        <p>December arrives in a shimmer of light —<br>
+        bright windows, soft snow, and stars in the night,<br>
+        the year holding its breath for a moment,<br>
+        while the world finds its wonder again.</p>
+
+        <p>And you, Winnie, carry warmth through the cold:<br>
+        the kind that makes ordinary days glow,<br>
+        a laugh like a spark in the longest night,<br>
+        a heart that makes every room feel like home.</p>
+
+        <p>May this birthday bring beautiful things —<br>
+        bright little moments and big, hopeful dreams,<br>
+        new paths to wander, new reasons to sing,<br>
+        and all of the joy a new year can bring.</p>
+
+        <p>So here's to December, to candles aglow,<br>
+        to the magic you give everywhere you go.<br>
+        The year's loveliest gift is already in view:<br>
+        another bright year celebrating you.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- closing – only her -->
+  <section class="closing-section">
+    <h2>May your birthday sparkle<br>with all the magic you bring to the world.</h2>
+    <div class="signature">🎂 Happy Birthday, Winnie ✨</div>
+  </section>
+
+  <footer>
+    made with codes, just for you 😇
+  </footer>
+
+  <script>
+    // confetti burst
+    const colors = ['#FFB3C6', '#F9D342', '#FF6B6B', '#7C5CFC', '#3FC7B8', '#FFA07A'];
+
+    function burstConfetti(count = 70) {
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const startX = Math.random() * window.innerWidth;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const rotate = Math.random() * 360;
+        const duration = 2.2 + Math.random() * 2;
+        const drift = (Math.random() - 0.5) * 260;
+
+        piece.style.left = startX + 'px';
+        piece.style.background = color;
+        piece.style.transform = `rotate(${rotate}deg)`;
+
+        document.body.appendChild(piece);
+
+        const anim = piece.animate([
+          { transform: `translate(0, 0) rotate(${rotate}deg)`, opacity: 1 },
+          { transform: `translate(${drift}px, ${window.innerHeight + 50}px) rotate(${rotate + 360}deg)`, opacity: 0.8 }
+        ], {
+          duration: duration * 1000,
+          easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)'
+        });
+
+        anim.onfinish = () => piece.remove();
+      }
+    }
+
+    document.getElementById('celebrateBtn').addEventListener('click', () => {
+      burstConfetti(80);
+    });
+
+    // a little burst on load to welcome her
+    window.addEventListener('load', () => {
+      setTimeout(() => burstConfetti(45), 300);
+    });
+
+    // ---------- IMAGE SWITCHER (image1.jpg ↔ image2.jpg) ----------
+    const img = document.getElementById('mainImage');
+    const label = document.getElementById('imageLabel');
+    let showImage1 = true;
+
+    // set initial state (image1 is shown by default)
+    img.src = 'image1.jpg';
+    label.textContent = 'photo 1/2';
+
+    document.getElementById('imageCard').addEventListener('click', function() {
+      if (showImage1) {
+        img.src = 'image2.jpg';
+        label.textContent = 'photo 2/2';
+        showImage1 = false;
+      } else {
+        img.src = 'image1.jpg';
+        label.textContent = 'photo 1/2';
+        showImage1 = true;
+      }
+      // tiny confetti sprinkle on image swap for joy
+      burstConfetti(18);
+    });
+  </script>
+</body>
+</html>
